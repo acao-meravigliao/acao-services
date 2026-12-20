@@ -6,7 +6,7 @@
   {{#if this.wizard.membership}}
     <div class="notification is-info">
       {{t "authen.membership.renew.bio.already_member" year=this.wizard.year}}
-    <//div>
+    </div>
 
     {{#if this.payment_is_pending}}
       <LinkTo target="authen.payment" @model={{this.wizard.membership.payment_id}} class="button is-huge">
