@@ -240,6 +240,7 @@ member:
     SPL_STUDENT: Allievo SPL
     SPL_INSTRUCTOR: Istruttore SPL
     BOARD_MEMBER: Consigliere
+    SAFETY_BOARD: Commissione Sicurezza
     MAINTENANCE: Manutenzione AM
     FIREMAN: Antincendio
     STAFF: Staff
