@@ -93,7 +93,7 @@ Router.map(function() {
 
     this.route('flight', function() {
       this.route('index');
-      this.route('index_by_ac');
+      this.route('index-by-ac', { path: '/index-by-ac/:id' });
       this.route('show', { path: '/show/:id' });
       this.route('new');
     });
