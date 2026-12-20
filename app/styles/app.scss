@@ -109,3 +109,62 @@ table {
   100% { transform: rotate(360deg); }
 }
 
+
+
+
+
+/* Lock page scroll while the roster page is rendered (no route/JS needed).
+   Navbar stays in place and the whole page fits in the viewport. */
+html:has(.roster-content),
+body:has(.roster-content) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Content area: exactly the space between the navbar and the bottom bar. */
+.roster-content {
+  --roster-actions-height: calc(5rem + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  height: calc(100vh - var(--bulma-navbar-height, 3.25rem) - var(--roster-actions-height));
+  height: calc(100dvh - var(--bulma-navbar-height, 3.25rem) - var(--roster-actions-height));
+  overflow: hidden;
+}
+
+/* Bottom bar fixed to the viewport (desktop and mobile) */
+.roster-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20; /* above page content, below the navbar (Bulma: 30) and modals (Bulma: 40) */
+  padding: 0.75rem 1.5rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.roster-actions .buttons,
+.roster-actions .buttons:last-child {
+  margin-bottom: 0;
+}
+
+.roster-actions .buttons .button {
+  margin-bottom: 0;
+}
+
+/* Narrow screens: keep both buttons on one row, sharing the width */
+@media screen and (max-width: 768px) {
+  .roster-actions {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .roster-actions .buttons {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .roster-actions .buttons .button {
+    flex: 1 1 0;
+    margin: 0;
+    min-width: 0;
+  }
+}

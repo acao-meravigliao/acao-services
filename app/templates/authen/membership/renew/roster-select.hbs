@@ -1,6 +1,6 @@
 {{page-title (t "authen.membership.renew.roster.page_title")}}
 
-<section class="container section">
+<section class="roster-content">
   <RosterSelector
     @initial_selection={{this.wizard.selected_roster_days}}
     @days={{this.roster_days}}
@@ -16,14 +16,14 @@
   />
 </section>
 
-<section class="container section">
-  <div class="buttons is-centered">
-    <button class="button is-grey is-large" type="button" {{on "click" this.back}}>
-      <span class="icon"><FaIcon @icon="backward" /></span>
-      <span>{{t "authen.membership.renew.roster.back"}}</span>
-    </button>
-    <button class="button is-primary is-large" disabled={{not this.submit_enabled}} type="button" {{on "click" this.submit}}>
-      {{t "authen.membership.renew.roster.forward"}}
-    </button>
-  </div>
+<section class="roster-actions">
+    <div class="buttons is-centered">
+      <button class="button is-grey is-large" type="button" {{on "click" this.back}}>
+        <span class="icon"><FaIcon @icon="backward" /></span>
+        <span>{{t "authen.membership.renew.roster.back"}}</span>
+      </button>
+      <button class="button is-primary is-large" disabled={{not this.submit_enabled}} type="button" {{on "click" this.submit}}>
+        {{t "authen.membership.renew.roster.forward"}}
+      </button>
+    </div>
 </section>
